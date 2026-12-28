@@ -1,0 +1,3 @@
+numpy>=1.23
+# Optional for PNG/SVG export; use --no-plot if unavailable.
+matplotlib>=3.7

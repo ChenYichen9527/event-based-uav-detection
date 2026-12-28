@@ -1,0 +1,30 @@
+{
+  "id": "eruav-box-fa-v1",
+  "version": "1.0.2",
+  "positive_metric": "Pd",
+  "positive_definition": "TP / all ground-truth instances in evaluated frames",
+  "fa_definition": "all unmatched predicted boxes / evaluated frames",
+  "fa_unit": "FP/frame",
+  "curve": "Pd versus FP/frame (object FROC; referred to as ROC in project reports)",
+  "auc_interval": [
+    0.0,
+    1.0
+  ],
+  "auc_integration": "trapezoidal, all distinct score thresholds, linear interpolation at Fa=1",
+  "auc_tail": "if all retained predictions have Fa<1, extend horizontally to 1; never force Pd=1",
+  "threshold_comparison": "score >= threshold; equal scores enter together",
+  "operating_threshold_default": 0.5,
+  "matching": "per-frame descending-score greedy nearest unmatched GT center",
+  "matching_radius_px": 5.0,
+  "matching_boundary": "inclusive",
+  "matching_ties": "stable input prediction order, then input GT order",
+  "coordinate_space": "original native image pixels; ER-UAV1024x640, FRED1280x720 (width x height)",
+  "prediction_format": "single-class, decoded post-NMS xyxy boxes and probabilities in [0,1]",
+  "max_detections_per_frame": 100,
+  "scoring": "pool TP, FP, GT, frames within each scope; never average per-video metrics",
+  "unlabeled_frames": "update model history if applicable, exclude from all metric denominators",
+  "labeled_empty_frames": "include and count all predictions as FP",
+  "primary_scope": "all labeled test frames, including low light",
+  "pf_note": "user explicitly confirmed pf means detection rate Pd = TP / all GT; use Pd in reports",
+  "coordinate_policy": "Restore predictions and GT to original native coordinates; do not resize to another dataset geometry. Record image size [height,width] in report metadata."
+}
